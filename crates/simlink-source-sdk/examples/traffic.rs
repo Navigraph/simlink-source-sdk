@@ -127,17 +127,17 @@ fn flight_plan(key: &str) -> Option<FlightPlan> {
         aircraft: "A320".into(),
         origin: FlightPlanAirport {
             ident: "EGKK".into(),
-            coords: AirportCoordinates {
+            coords: Some(AirportCoordinates {
                 lat: 51.148,
                 lon: -0.190,
-            },
+            }),
         },
         destination: FlightPlanAirport {
             ident: "ESSA".into(),
-            coords: AirportCoordinates {
+            coords: Some(AirportCoordinates {
                 lat: 59.652,
                 lon: 17.919,
-            },
+            }),
         },
         route: "EGKK DCT ESSA".into(),
         stats: FlightPlanStats {
