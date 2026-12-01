@@ -1132,7 +1132,7 @@
           "description": "Airport ICAO code"
         },
         "coords": {
-          "description": "Airport coordinates",
+          "description": "Airport coordinates, if the source knows them. Lets consumers place the airport without looking up the ICAO code",
           "allOf": [
             {
               "$ref": "#/$defs/AirportCoordinates"
@@ -1141,8 +1141,7 @@
         }
       },
       "required": [
-        "ident",
-        "coords"
+        "ident"
       ],
       "description": "Airport in a flight plan"
     },
