@@ -11,11 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🐛 Fixes
 
-- include updates needed for new schema
-
-### 🚀 Features
-
-- sync source schema from simlink@117217687b5e1fceeb81c8f7e20f3bfb503c874d
+- adapt to schema for launch
 
 ## [1.0.2](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.1...v1.0.2) - 2026-11-24
 
