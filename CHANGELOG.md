@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.1.0](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.2...v1.1.0) - 2026-12-01
+## [1.0.3](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.2...v1.0.3) - 2026-12-01
 
 ### 🐛 Fixes
 
