@@ -9,15 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.0.3](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.2...v1.0.3) - 2026-12-01
 
-### 🐛 Fixes
+### 🛠️ Maintenance
 
-- adapt to schema for launch
+- Adapt to schema for launch.
 
 ## [1.0.2](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.1...v1.0.2) - 2026-11-24
 
 ### 📄 Documentation
 
-- remove banner from nuget and crates readme
+- Remove banner from NuGet and crates.io READMEs.
 
 ## [1.0.1](https://github.com/Navigraph/simlink-source-sdk/compare/v1.0.0...v1.0.1) - 2026-11-24
 
