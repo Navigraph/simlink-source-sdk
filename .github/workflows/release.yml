@@ -122,12 +122,22 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
+      - name: Mint App token
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.NAVIGRAPH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.NAVIGRAPH_APP_PRIVATE_KEY }}
+          owner: Navigraph
+          repositories: vcpkg-registry
+          permission-contents: write # to dispatch
+
       - run: >-
           gh api repos/Navigraph/vcpkg-registry/dispatches
           -f event_type=simlink-source-sdk-released
           -f "client_payload[version]=${GITHUB_REF_NAME#v}"
         env:
-          GH_TOKEN: ${{ secrets.BOT_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
   publish-csharp:
     needs: release
