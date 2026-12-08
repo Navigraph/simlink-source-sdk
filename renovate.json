@@ -1,17 +1,36 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "enabledManagers": ["github-actions", "rust-toolchain", "nuget", "cargo"],
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "labels": ["dependencies"],
+
+  "enabledManagers": ["github-actions", "cargo", "nuget"],
   "packageRules": [
     {
-      "description": ["Only allow cargo updates for vulnerability alerts"],
-      "matchManagers": ["cargo"],
+      "description": ["Only allow cargo and NuGet updates for vulnerability alerts"],
+      "matchManagers": ["cargo", "nuget"],
       "enabled": false
     },
     {
-      "description": "Only upgrade .NET to LTS releases",
-      "matchDatasources": ["dotnet-version"],
-      "matchPackageNames": ["dotnet-sdk", "dotnet-runtime"],
-      "allowedVersions": "/^\\d*[02468]\\./"
+      "description": ["Pin actions immediately, otherwise updates can defer them indefinitely"],
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "matchUpdateTypes": ["pinDigest"],
+      "minimumReleaseAge": null
     }
-  ]
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "prHourlyLimit": 5,
+    "prConcurrentLimit": 10,
+    "labels": ["dependencies", "security"]
+  },
+
+  "minimumReleaseAge": "30 days",
+  "internalChecksFilter": "strict",
+
+  "semanticCommits": "enabled"
 }
